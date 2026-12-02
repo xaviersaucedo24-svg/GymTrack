@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../features/profile/presentation/providers/user_profile_provider.dart';
 import '../../features/profile/presentation/widgets/profile_sync_error_card.dart';
+import '../../features/workouts/domain/workout_analytics.dart';
+import '../../features/workouts/presentation/providers/workout_providers.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -14,6 +16,11 @@ class DashboardScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final profileState = ref.watch(userProfileProvider);
     final displayName = profileState.asData?.value?.displayName?.trim();
+    final workoutsState = ref.watch(workoutsProvider);
+    final workouts = workoutsState.asData?.value;
+    final sessionsThisWeek = workouts == null
+        ? null
+        : WorkoutAnalytics.sessionsThisWeek(workouts, now: DateTime.now());
 
     return Scaffold(
       appBar: AppBar(
@@ -67,7 +74,7 @@ class DashboardScreen extends ConsumerWidget {
                 Expanded(
                   child: _MetricCard(
                     label: 'Sesiones',
-                    value: '—',
+                    value: sessionsThisWeek?.toString() ?? '—',
                     detail: 'esta semana',
                     icon: Icons.bolt_rounded,
                   ),

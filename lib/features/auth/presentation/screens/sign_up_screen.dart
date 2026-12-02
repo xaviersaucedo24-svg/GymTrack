@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/validation/gym_track_data_limits.dart';
 import '../../domain/auth_gateway.dart';
 import '../providers/auth_providers.dart';
 import '../widgets/auth_page_frame.dart';
@@ -68,6 +69,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             children: [
               TextFormField(
                 controller: _nameController,
+                maxLength: GymTrackDataLimits.maxDisplayNameLength,
                 textCapitalization: TextCapitalization.words,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.name],
@@ -75,9 +77,17 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   labelText: 'Nombre',
                   prefixIcon: Icon(Icons.person_outline_rounded),
                 ),
-                validator: (value) => value == null || value.trim().isEmpty
-                    ? 'Ingresa tu nombre.'
-                    : null,
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return 'Ingresa tu nombre.';
+                  }
+                  if (value.trim().length >
+                      GymTrackDataLimits.maxDisplayNameLength) {
+                    return 'El nombre no puede superar '
+                        '${GymTrackDataLimits.maxDisplayNameLength} caracteres.';
+                  }
+                  return null;
+                },
               ),
               const SizedBox(height: 16),
               TextFormField(

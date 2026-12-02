@@ -6,6 +6,7 @@ class FakeAuthGateway implements AuthGateway {
   FakeAuthGateway({AuthUser? initialUser}) : _user = initialUser;
 
   AuthUser? _user;
+  String? passwordResetEmailSentTo;
   final StreamController<AuthUser?> _authChanges =
       StreamController<AuthUser?>.broadcast(sync: true);
 
@@ -35,6 +36,21 @@ class FakeAuthGateway implements AuthGateway {
   }) async {
     _user = AuthUser(id: 'test-user', email: email, displayName: name);
     _authChanges.add(_user);
+  }
+
+  @override
+  Future<void> updateDisplayName(String name) async {
+    final user = _user;
+    if (user == null) {
+      throw const AuthFailure('No hay una sesión activa.');
+    }
+    _user = AuthUser(id: user.id, email: user.email, displayName: name.trim());
+    _authChanges.add(_user);
+  }
+
+  @override
+  Future<void> sendPasswordResetEmail(String email) async {
+    passwordResetEmailSentTo = email;
   }
 
   @override

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/validation/gym_track_data_limits.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../exercises/data/exercise_catalog.dart';
 import '../../../exercises/domain/exercise.dart';
@@ -169,7 +170,7 @@ class _RoutineEditorFormState extends ConsumerState<_RoutineEditorForm> {
           children: [
             TextFormField(
               controller: _nameController,
-              maxLength: 60,
+              maxLength: GymTrackDataLimits.maxRoutineNameLength,
               textCapitalization: TextCapitalization.sentences,
               textInputAction: TextInputAction.next,
               decoration: const InputDecoration(
@@ -181,19 +182,32 @@ class _RoutineEditorFormState extends ConsumerState<_RoutineEditorForm> {
                 if (value == null || value.trim().isEmpty) {
                   return 'Escribe un nombre para la rutina.';
                 }
+                if (value.trim().length >
+                    GymTrackDataLimits.maxRoutineNameLength) {
+                  return 'El nombre no puede superar '
+                      '${GymTrackDataLimits.maxRoutineNameLength} caracteres.';
+                }
                 return null;
               },
             ),
             const SizedBox(height: 8),
             TextFormField(
               controller: _descriptionController,
-              maxLength: 180,
+              maxLength: GymTrackDataLimits.maxRoutineDescriptionLength,
               maxLines: 3,
               textCapitalization: TextCapitalization.sentences,
               decoration: const InputDecoration(
                 labelText: 'Descripción (opcional)',
                 alignLabelWithHint: true,
               ),
+              validator: (value) {
+                if ((value?.trim().length ?? 0) >
+                    GymTrackDataLimits.maxRoutineDescriptionLength) {
+                  return 'La descripción no puede superar '
+                      '${GymTrackDataLimits.maxRoutineDescriptionLength} caracteres.';
+                }
+                return null;
+              },
             ),
             const SizedBox(height: 18),
             Row(

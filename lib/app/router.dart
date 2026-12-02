@@ -8,8 +8,9 @@ import '../features/auth/presentation/screens/account_screen.dart';
 import '../features/exercises/presentation/screens/exercise_catalog_screen.dart';
 import '../features/routines/presentation/screens/routine_editor_screen.dart';
 import '../features/routines/presentation/screens/routines_screen.dart';
+import '../features/workouts/presentation/screens/workout_screen.dart';
+import '../features/workouts/presentation/screens/progress_screen.dart';
 import '../screens/dashboard/dashboard_screen.dart';
-import '../screens/shared/feature_placeholder_screen.dart';
 import 'app_shell.dart';
 
 GoRouter createAppRouter(AuthGateway authGateway, Listenable authRefresh) {
@@ -75,15 +76,7 @@ GoRouter createAppRouter(AuthGateway authGateway, Listenable authRefresh) {
             routes: [
               GoRoute(
                 path: '/workout',
-                builder: (context, state) => const FeaturePlaceholderScreen(
-                  title: 'Entrenamiento',
-                  description:
-                      'Aquí podrás iniciar una sesión y registrar tus series, '
-                      'repeticiones y pesos.',
-                  icon: Icons.fitness_center_rounded,
-                  actionLabel: 'Ver mis rutinas',
-                  actionLocation: '/routines',
-                ),
+                builder: (context, state) => const WorkoutScreen(),
               ),
             ],
           ),
@@ -91,13 +84,7 @@ GoRouter createAppRouter(AuthGateway authGateway, Listenable authRefresh) {
             routes: [
               GoRoute(
                 path: '/progress',
-                builder: (context, state) => const FeaturePlaceholderScreen(
-                  title: 'Tu progreso',
-                  description:
-                      'Cuando registres entrenamientos, encontrarás aquí tu '
-                      'historial, estadísticas y marcas personales.',
-                  icon: Icons.insights_rounded,
-                ),
+                builder: (context, state) => const ProgressScreen(),
               ),
             ],
           ),

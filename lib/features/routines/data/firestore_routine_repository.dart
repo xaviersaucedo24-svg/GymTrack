@@ -30,6 +30,8 @@ class FirestoreRoutineRepository implements RoutineRepository {
         'updatedAt': FieldValue.serverTimestamp(),
       });
       return reference.id;
+    } on FormatException catch (error) {
+      throw RoutineFailure(error.message);
     } on FirebaseException catch (error) {
       throw RoutineFailure(_messageFor(error.code));
     }
@@ -42,6 +44,8 @@ class FirestoreRoutineRepository implements RoutineRepository {
         ...routine.toMap(),
         'updatedAt': FieldValue.serverTimestamp(),
       });
+    } on FormatException catch (error) {
+      throw RoutineFailure(error.message);
     } on FirebaseException catch (error) {
       throw RoutineFailure(_messageFor(error.code));
     }

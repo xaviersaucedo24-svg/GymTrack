@@ -22,6 +22,10 @@ abstract interface class AuthGateway {
     required String password,
   });
 
+  Future<void> updateDisplayName(String name);
+
+  Future<void> sendPasswordResetEmail(String email);
+
   Future<void> signOut();
 }
 

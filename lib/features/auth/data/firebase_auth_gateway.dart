@@ -53,6 +53,29 @@ class FirebaseAuthGateway implements AuthGateway {
   }
 
   @override
+  Future<void> updateDisplayName(String name) async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) {
+      throw const AuthFailure('Tu sesión expiró. Inicia sesión de nuevo.');
+    }
+
+    try {
+      await user.updateDisplayName(name.trim());
+    } on FirebaseAuthException catch (error) {
+      throw AuthFailure(_messageFor(error.code));
+    }
+  }
+
+  @override
+  Future<void> sendPasswordResetEmail(String email) async {
+    try {
+      await _firebaseAuth.sendPasswordResetEmail(email: email.trim());
+    } on FirebaseAuthException catch (error) {
+      throw AuthFailure(_messageForPasswordReset(error.code));
+    }
+  }
+
+  @override
   Future<void> signOut() async {
     try {
       await _firebaseAuth.signOut();
@@ -68,6 +91,17 @@ class FirebaseAuthGateway implements AuthGateway {
       email: user.email ?? '',
       displayName: user.displayName,
     );
+  }
+
+  String _messageForPasswordReset(String code) {
+    return switch (code) {
+      'invalid-email' => 'El correo electrónico no tiene un formato válido.',
+      'network-request-failed' =>
+        'No hay conexión. Comprueba tu conexión e inténtalo de nuevo.',
+      'too-many-requests' =>
+        'Hubo demasiados intentos. Espera un momento e inténtalo de nuevo.',
+      _ => 'No se pudo enviar el correo. Comprueba los datos e inténtalo de nuevo.',
+    };
   }
 
   String _messageFor(String code) {
